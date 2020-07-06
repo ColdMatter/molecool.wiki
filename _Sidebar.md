@@ -6,4 +6,5 @@
 ### Getting started
 
 ### For developers
+[[Logging]]
 [[Profiling and Benchmarking]]
