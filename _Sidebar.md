@@ -6,6 +6,6 @@
 ### Getting started
 
 ### For developers
-[[External libraries]]
-[[Logging]]
+[[External libraries]] 
+[[Logging]] 
 [[Profiling and Benchmarking]]
