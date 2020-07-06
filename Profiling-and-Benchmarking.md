@@ -1,22 +1,25 @@
-The _molecool_ simulation engine is highly optimized for fast computation speed.  In order to facilitate performance monitoring and which parts of the codebase could benefit the most from further optimization, _molecool_ contains profiling tools for timing functions and scopes, and gathering statistics on the measured timings.  Users can utilize this functionality in either of the Debug or Release build configurations.  
+The _molecool_ simulation engine is highly optimized for fast computation speed and usage of numerous threads on multi-processor platforms.  In order to facilitate performance monitoring and to determine which parts of the codebase could benefit the most from further optimization, _molecool_ contains profiling tools for timing functions and scopes, and gathering statistics on the measured timings.  These same tools are available for usage by client applications/simulations.  
 
 ## Using the profiling tools
 
-A profiling session begins by implementing the macro
+In a way, most of the work is done for you when you include the following header
 ```
-MC_PROFILE_BEGIN_SESSION("name", "profile_name.json");    // filepath relative to individual project directory
+#include "molecool.h"
 ```
-where the session is given a name and output path/file for storing the results when the session is ended.  Please use the file naming convention ```*profile_*``` to keep the output files from being tracked by _git_.  During an active session, data is collected on individual functions or scopes by implementing one of the following macros in your code:
+in your user/client application/simulation.  After that, profiling can be enabled using define statements in _molecool/src/debug/Profiler.h_.  Setting
+``` #DEFINE MC_PROFILE 1``` enables statistics to be gathered for individual functions/scopes, including how many times a particular section of code was run, the average time it took to execute, and more.  Further defining ```#DEFINE MC_PROFILE_VERBOSE 1``` instructs the profiling tools to save information from every profiling/timing event in a json file, which can be read and visualized using Google's 'tracing' tool available by, e.g.,  _chrome://tracing_ into Chrome's search bar.  Note that the verbose data generation can quickly lead to large file sizes.
+
+Once enabled with the preprocessor define statements, a profiling session begins by implementing the following macro in your code
+```
+MC_PROFILE_BEGIN_SESSION("name");
+```
+where the session is given a unique name.  The generated statistics file (.txt) will be named _profile_name_stats.txt_.  During an active session, data is collected on individual functions or scopes by implementing one of the following macros in your code:
 ```
 MC_PROFILE_FUNCTION();     // automatically extracts containing function scope + name for reporting
 MC_PROFILE_SCOPE(name);    // reporting for a scope profile uses a user-specified name
 ```
-The profiling session is ended, and the json output file generated, when the macro
+The profiling session is ended, and the statistics file (and optional detailed json output file) is generated, when the macro
 ```
 MC_PROFILE_END_SESSION();
 ```
-is called.  Only one session can be active at any one time.  In the _molecool_ engine itself, there is a separate session for startup, runtime, and shutdown, with the resulting associated output files _profile_startup.json_, _profile_runtime.json_, and _profile_shutdown.json_. 
-
-## Evaluating the results
-
-When trace-level logging is enabled, individual timer statistics are reported in the console.  For visualization purposes, the .json profile timing files are also generated in the project directory.  These files can be visualized using Google's "tracing" program, available in the Chrome web browser by typing *chrome://tracing* in the search bar.
+is called.  Only one session can be active at any one time, starting a new session automatically ends any previously-active one. 
