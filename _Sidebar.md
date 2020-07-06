@@ -4,6 +4,7 @@
 ### Getting started
 
 ### For developers
+[[Project setup]]  
 [[premake]]  
 [[External libraries]]   
 [[Logging]]  
