@@ -7,11 +7,17 @@ Here are the basic steps for getting your system setup to contribute to this rep
 1.  Install Visual Studio (2017 or later)
 * 
 *
+
 2.  Install and build the Boost libraries
+*
+*
+*  Set environmental variable %BOOSTROOT%
 
-3.  Install Intel MKL libraries.
+3.  Install Intel MKL libraries
+*
+* Set environmental variable %MKLROOT%
 
-4.  Clone this repository (and fetch the required submodules)
+4.  Clone this repository (and the required submodules)
 ```
 git clone --recursive https://github.com/ColdMatter/molecool
 ```
