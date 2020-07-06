@@ -7,7 +7,5 @@
 
 ### For developers
 [[External libraries]]
-
 [[Logging]]
-
 [[Profiling and Benchmarking]]
