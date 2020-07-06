@@ -1,6 +1,4 @@
 # Overview
-
-### Philosophy
 [[Why a simulation engine?]]    
 
 ### Getting started
