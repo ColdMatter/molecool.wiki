@@ -22,7 +22,7 @@ Here are the basic steps for getting your system setup to contribute to this rep
 git clone --recursive https://github.com/ColdMatter/molecool
 ```
 
-###  Run premake script to generation project files for Visual Studio
+###  Run premake script to generate project files for Visual Studio
 
 # OSX
 
