@@ -16,7 +16,7 @@ MC_PROFILE_BEGIN_SESSION("name");
 where the session is given a unique name.  The generated statistics file (.txt) will be named _profile_name_stats.txt_.  During an active session, data is collected on individual functions or scopes by implementing one of the following macros in your code:
 ```
 MC_PROFILE_FUNCTION();     // automatically extracts containing function scope + name for reporting
-MC_PROFILE_SCOPE(name);    // reporting for a scope profile uses a user-specified name
+MC_PROFILE_SCOPE("name");  // reporting for a scope profile uses a user-specified name
 ```
 The profiling session is ended, and the statistics file (and optional detailed json output file) is generated, when the macro
 ```
